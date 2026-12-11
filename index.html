@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IMR-LAB | 智能微纳与医疗机器人实验室 - CUHK-Shenzhen</title>
   <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('lab-theme');
+      if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    })();
+  </script>
 </head>
 <body>
   <!-- 背景炫酷网格与光晕装饰 -->
@@ -297,6 +303,28 @@
     };
 
     initSite();
+    
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var icon = document.getElementById('theme-icon');
+      var sync = function () {
+        var isLight = root.getAttribute('data-theme') === 'light';
+        icon.textContent = isLight ? '☾' : '☀';
+      };
+      sync();
+      btn.addEventListener('click', function () {
+        var isLight = root.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          root.removeAttribute('data-theme');
+          localStorage.setItem('lab-theme', 'dark');
+        } else {
+          root.setAttribute('data-theme', 'light');
+          localStorage.setItem('lab-theme', 'light');
+        }
+        sync();
+      });
+    })();
   </script>
 </body>
 </html>
