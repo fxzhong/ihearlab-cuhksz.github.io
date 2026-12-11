@@ -1,230 +1,353 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>IMR Lab · 微纳与医疗机器人实验室 | CUHK-Shenzhen</title>
-<link rel="stylesheet" href="style.css" />
-<script>
-  // 首屏前置：避免深色模式闪白
-  (function () {
-    var saved = localStorage.getItem('theme');
-    var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.dataset.theme = saved || sys;
-  })();
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d16" id="theme-color-meta" />
+  <title>IMR-LAB | 智能微纳与医疗机器人实验室 - CUHK-Shenzhen</title>
+  <!-- 主题预加载：避免刷新时先白/先黑一闪 -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('imrlab-theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- 背景网格与光晕装饰（随主题自动变色） -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
 
-<header class="hdr">
-  <div class="wrap hdr-in">
-    <a class="brand" href="#hero">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9.6" ry="4"/><ellipse cx="12" cy="12" rx="9.6" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.6" ry="4" transform="rotate(120 12 12)"/></svg>
-      <span><b id="brand-name">IMR Lab</b><em id="brand-sub">微纳与医疗机器人</em></span>
-    </a>
-    <nav id="nav"></nav>
-    <button class="tgl" id="theme-toggle" aria-label="切换明暗主题">
-      <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.4 8.4 0 1 0 10.5 10.5z"/></svg>
-      <span id="tgl-label">LIGHT</span>
-    </button>
-  </div>
-</header>
+  <!-- 顶部导航栏 -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge" id="nav-short">IMR-LAB</span>
+        <span class="brand-title" id="nav-full">智能微纳与医疗机器人实验室</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#overview">概况</a>
+          <a href="#pillars">研究方向</a>
+          <a href="#works">最新成果</a>
+          <a href="#platforms">实验平台</a>
+          <a href="#news">新闻动态</a>
+          <a href="#team">团队成员</a>
+        </nav>
+        <!-- 右上角：深色 / 浅色 一键切换 -->
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换深色或浅色主题" title="切换深色 / 浅色主题">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <span class="theme-label">浅色</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<main>
-  <section class="hero wrap" id="hero">
-    <p class="eyebrow"><i></i><span id="affiliation"></span></p>
-    <div class="hero-grid">
-      <div>
-        <h1 id="headline"></h1>
-        <p class="lede" id="lede"></p>
-        <div class="cta">
-          <a class="btn btn-s" href="#works">查看最新工作</a>
-          <a class="btn btn-g" href="#people">加入我们</a>
+  <main class="container">
+    <!-- 1. 实验室基本概况（Hero：可更换背景图） -->
+    <section id="overview" class="hero-section">
+      <div class="hero-badge" id="hero-badge">Loading...</div>
+      <h1 class="hero-title" id="hero-tagline">智能微纳与医疗机器人实验室</h1>
+      <p class="hero-subtitle" id="hero-affiliation"></p>
+      <p class="hero-desc" id="hero-desc"></p>
+      <div class="stats-grid" id="hero-stats"></div>
+    </section>
+
+    <!-- 2. 核心研究方向 -->
+    <section id="pillars" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">CORE RESEARCH PILLARS</span>
+          <h2 class="section-title">核心研究方向</h2>
         </div>
       </div>
-      <figure class="hero-fig">
-        <div id="hero-figure"></div>
-        <figcaption id="hero-figcaption">Fig. 1 — 感知 · 规划 · 执行 闭环</figcaption>
-      </figure>
-    </div>
-    <dl class="stats" id="stats"></dl>
-  </section>
+      <div class="pillars-grid" id="pillars-container"></div>
+    </section>
 
-  <section class="sec" id="research"><div class="wrap">
-    <div class="sec-hd">
-      <div><p class="eyebrow"><i></i>Research Directions</p><h2 id="p-title"></h2></div>
-      <p class="sec-note" id="p-note"></p>
-    </div>
-    <ol class="dirs" id="dirs"></ol>
-  </div></section>
-
-  <section class="sec" id="works"><div class="wrap">
-    <div class="sec-hd">
-      <div><p class="eyebrow"><i></i><span id="w-eyebrow"></span></p><h2>最新研究成果</h2></div>
-      <div class="filters" id="filters"></div>
-    </div>
-    <div class="works" id="work-grid"></div>
-  </div></section>
-
-  <section class="sec" id="news"><div class="wrap">
-    <div class="sec-hd"><div><p class="eyebrow"><i></i>News</p><h2>实验室动态</h2></div></div>
-    <ul class="news" id="news"></ul>
-  </div></section>
-
-  <section class="sec" id="people"><div class="wrap">
-    <div class="sec-hd">
-      <div><p class="eyebrow"><i></i>People</p><h2>实验室成员</h2></div>
-      <p class="sec-note" id="people-note"></p>
-    </div>
-    <div class="pi" id="pi"></div>
-    <ul class="team" id="team"></ul>
-  </div></section>
-</main>
-
-<div class="wrap"><div class="ft"><span id="ft-l"></span><span id="ft-c"></span><span>© <span id="ft-y"></span></span></div></div>
-
-<script>
-/* ---------- 1. 主题切换 ---------- */
-const tgBtn = document.getElementById('theme-toggle');
-const tgLab = document.getElementById('tgl-label');
-function applyTheme(t) {
-  document.documentElement.dataset.theme = t;
-  tgLab.textContent = t === 'dark' ? 'DARK' : 'LIGHT';
-  tgBtn.setAttribute('aria-pressed', t === 'dark');
-}
-applyTheme(document.documentElement.dataset.theme || 'light');
-tgBtn.addEventListener('click', () => {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('theme', next);
-  applyTheme(next);
-});
-
-/* ---------- 2. 线稿占位图（图片未就位的优雅降级） ---------- */
-const FIG = {
-  magnetic: `<svg class="p-fig" viewBox="0 0 300 200"><g class="ln" transform="translate(150 96)">
-    <ellipse cx="0" cy="0" rx="66" ry="22"/><ellipse cx="0" cy="0" rx="66" ry="22" transform="rotate(45)"/>
-    <ellipse cx="0" cy="0" rx="66" ry="22" transform="rotate(90)"/><ellipse cx="0" cy="0" rx="66" ry="22" transform="rotate(135)"/></g>
-    <path class="ac" d="M28 172C86 172 104 96 148 96" stroke-dasharray="3 4"/>
-    <g class="dot"><circle cx="150" cy="96" r="2.4"/><circle cx="158" cy="90" r="1.9"/><circle cx="143" cy="91" r="1.9"/><circle cx="152" cy="104" r="1.7"/></g>
-    <text class="ftxt" x="12" y="15">8-COIL · B = 18 mT</text><text class="ftxt" x="12" y="192">CLOSED LOOP · 1 kHz</text></svg>`,
-  track: `<svg class="p-fig" viewBox="0 0 400 250"><g class="ln">
-    <path d="M14 68Q110 52 200 72T386 62"/><path d="M14 102Q110 86 200 106T386 94"/><path d="M14 136Q110 120 200 140T386 126"/>
-    <path d="M14 170Q110 156 200 174T386 158"/><path d="M14 204Q110 194 200 208T386 190"/>
-    <path d="M84 48L76 226M164 46L170 228M244 48L238 226M324 46L330 224"/></g>
-    <rect class="fbox" x="150" y="88" width="94" height="62" rx="2"/>
-    <g class="ac"><circle cx="197" cy="119" r="3.2"/><path d="M185 119h-9M209 119h9M197 107v-9M197 131v9"/></g>
-    <text class="ftxt" x="150" y="81">TARGET · 0.42 mm</text><text class="ftxt" x="16" y="238">60 Hz · STEREO ENDOSCOPE</text></svg>`,
-  swarm: `<svg class="p-fig" viewBox="0 0 400 250"><path class="thk" d="M-20 130H150L420 40"/><path class="thk" d="M-20 130H150L420 96"/>
-    <path class="ac" d="M-20 130H150L420 40" stroke-dasharray="4 6"/>
-    <g class="dot"><circle cx="70" cy="129" r="2.6"/><circle cx="82" cy="133" r="2.1"/><circle cx="94" cy="126" r="2.4"/><circle cx="118" cy="131" r="2"/><circle cx="146" cy="124" r="2.3"/><circle cx="176" cy="112" r="2"/><circle cx="204" cy="101" r="1.8"/></g>
-    <text class="ftxt" x="16" y="196">ULTRASOUND · BIFURCATION</text></svg>`,
-  suture: `<svg class="p-fig" viewBox="0 0 400 250"><path class="ln" d="M56 26L150 132M344 26L250 132" stroke-width="3.4"/>
-    <path class="ac" d="M150 132C174 178 226 178 250 132" stroke-dasharray="3 4"/>
-    <g class="dot"><circle cx="150" cy="132" r="3"/><circle cx="250" cy="132" r="3"/></g>
-    <text class="ftxt" x="200" y="206" text-anchor="middle">F &lt; 0.08 N · 30 DEMOS</text></svg>`,
-  endoscope: `<svg class="p-fig" viewBox="0 0 400 250"><path class="thk" d="M26 176C104 62 192 202 372 108"/>
-    <path class="ac" d="M26 176C104 62 192 202 372 108" stroke-dasharray="4 6"/>
-    <text class="ftxt" x="16" y="222">3DGS · 45 FPS · KEYFRAME 12</text></svg>`,
-  platform: `<svg class="p-fig" viewBox="0 0 500 300"><g class="ln">
-    <rect x="60" y="60" width="380" height="180" rx="3"/><path d="M60 190h380M250 60v180"/></g>
-    <path class="ac" d="M120 210V120h120v90" stroke-dasharray="4 5"/>
-    <text class="ftxt" x="70" y="48">BENCH · 1 kHz REAL-TIME</text></svg>`
-};
-
-/* ---------- 3. 读取数据并渲染 ---------- */
-fetch('lab-data.json')
-  .then(r => r.json())
-  .then(render)
-  .catch(e => console.warn('请通过本地 HTTP 服务或 GitHub Pages 打开页面：', e));
-
-function render(D) {
-  const L = D.lab;
-  document.getElementById('brand-name').textContent = L.shortName;
-  document.getElementById('brand-sub').textContent = L.cnName;
-  document.getElementById('affiliation').textContent = L.affiliation;
-  document.getElementById('headline').innerHTML = L.headline;
-  document.getElementById('lede').textContent = L.lede;
-  document.getElementById('hero-figure').innerHTML = FIG[L.heroFigure] || FIG.magnetic;
-  document.getElementById('hero-figcaption').textContent = L.heroCaption;
-
-  document.getElementById('nav').innerHTML = D.nav
-    .map(n => `<a href="#${n.id}">${n.label}</a>`).join('');
-
-  document.getElementById('stats').innerHTML = D.stats.map(s =>
-    `<div class="stat"><dt>${s.value}</dt><dd>${s.label}</dd></div>`).join('');
-
-  document.getElementById('p-title').textContent = D.research.title;
-  document.getElementById('p-note').textContent = D.research.note;
-  document.getElementById('dirs').innerHTML = D.research.directions.map((d, i) => `
-    <li><span class="idx">${String(i + 1).padStart(2, '0')}</span>
-      <div><h3>${d.title}</h3><p class="d">${d.desc}</p></div>
-      <p class="tags">${d.tags.join('<br>')}</p><span class="arrow">↗</span></li>`).join('');
-
-  // 成果
-  document.getElementById('w-eyebrow').textContent = D.works.eyebrow;
-  const cats = [{ id: 'all', label: '全部' }].concat(D.works.categories);
-  document.getElementById('filters').innerHTML = cats.map((c, i) =>
-    `<button class="${i === 0 ? 'on' : ''}" data-f="${c.id}">${c.label}</button>`).join('');
-
-  document.getElementById('work-grid').innerHTML = D.works.items.map(w => `
-    <article class="work" data-cat="${w.category}">
-      <div class="media">
-        <div class="ph">${FIG[w.figure] || ''}</div>
-        ${w.poster ? `<img src="${w.poster}" alt="${w.title}" loading="lazy" onerror="this.remove()">` : ''}
-        <span class="venue">${w.venue}</span>
-        <div class="play"><span>▶ ${w.duration}</span></div>
+    <!-- 3. 最新研究成果（视频 + 图片 + 过滤） -->
+    <section id="works" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">FEATURED PUBLICATIONS &amp; VIDEOS</span>
+          <h2 class="section-title">最新研究成果</h2>
+        </div>
+        <div class="filter-bar" id="work-filters">
+          <button class="filter-btn active" data-cat="all" type="button">全部工作</button>
+          <button class="filter-btn" data-cat="surgical" type="button">手术视觉伺服</button>
+          <button class="filter-btn" data-cat="micro" type="button">微纳集群控制</button>
+          <button class="filter-btn" data-cat="embodied" type="button">具身学习</button>
+        </div>
       </div>
-      <div class="wb">
-        <div class="wmeta"><span>${w.categoryLabel}</span><span>${w.authors}</span></div>
-        <h3>${w.title}</h3>
-        <p class="s">${w.summary}</p>
-        <div class="links">${w.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}</div>
+      <p class="section-hint">提示：鼠标悬停封面或点击“播放演示”即可预览实验视频（MP4 / WebM），视频按需加载，不影响首屏速度。</p>
+      <div class="works-grid" id="works-container"></div>
+    </section>
+
+    <!-- 4. 实验平台与实例系统 -->
+    <section id="platforms" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">HARDWARE &amp; EXPERIMENTAL SETUPS</span>
+          <h2 class="section-title">实验平台与实例系统</h2>
+        </div>
       </div>
-    </article>`).join('');
+      <div class="platforms-grid" id="platforms-container"></div>
+    </section>
 
-  // 新闻
-  document.getElementById('news').innerHTML = D.news.map(n =>
-    `<li><span class="dt">${n.date}</span><span class="tg">${n.tag}</span><span class="tx">${n.text}</span></li>`).join('');
+    <!-- 5. 新闻动态 -->
+    <section id="news" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">LATEST UPDATES</span>
+          <h2 class="section-title">实验室新闻</h2>
+        </div>
+      </div>
+      <div class="news-card" id="news-container"></div>
+    </section>
 
-  // 成员
-  document.getElementById('people-note').textContent = D.people.note;
-  const pi = D.people.pi;
-  document.getElementById('pi').innerHTML = `
-    <div class="av">${pi.initials}</div>
-    <div><h3>${pi.name}</h3><div class="role">${pi.role}</div><p>${pi.bio}</p></div>`;
-  document.getElementById('team').innerHTML = D.people.members.map(m =>
-    `<li><span class="nm ${m.open ? 'open' : ''}">${m.name}</span><span class="rl">${m.role}</span></li>`).join('');
+    <!-- 6. 实验室成员 -->
+    <section id="team" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">PEOPLE &amp; JOIN US</span>
+          <h2 class="section-title">实验室成员</h2>
+        </div>
+      </div>
+      <div id="pi-container" class="pi-card"></div>
+      <div class="team-grid" id="team-container"></div>
+    </section>
+  </main>
 
-  document.getElementById('ft-l').textContent = `${L.shortName} · ${L.cnName}`;
-  document.getElementById('ft-c').textContent = L.address;
-  document.getElementById('ft-y').textContent = new Date().getFullYear();
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footer-lab">IMR-LAB · CUHK-Shenzhen</strong>
+        <p class="footer-sub">地址：广东省深圳市龙岗区龙翔大道2001号 香港中文大学（深圳）理工学院</p>
+      </div>
+      <div class="footer-right">
+        <span>Powered by GitHub Pages · 数据驱动极简架构</span>
+      </div>
+    </div>
+  </footer>
 
-  // 交互：筛选 + 播放态
-  document.querySelectorAll('#filters button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('#filters button').forEach(x => x.classList.remove('on'));
-    b.classList.add('on');
-    const f = b.dataset.f;
-    document.querySelectorAll('.work').forEach(c => {
-      c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
-    });
-  }));
+  <script>
+    /* ========== 主题切换 ========== */
+    var THEME_KEY = 'imrlab-theme';
 
-  // 真实视频：有 w.video 时点播放直接替换成 <video>
-  document.querySelectorAll('.play').forEach(p => p.addEventListener('click', () => {
-    const card = p.closest('.work');
-    const item = D.works.items.find(x => x.title === card.querySelector('h3').textContent);
-    if (item && item.video) {
-      const v = document.createElement('video');
-      v.src = item.video; v.controls = true; v.autoplay = true; v.playsInline = true; v.muted = true;
-      v.className = 'vplayer';
-      card.querySelector('.media').appendChild(v);
-      p.remove();
-    } else {
-      card.classList.toggle('playing');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      var btn = document.getElementById('theme-toggle');
+      if (btn) {
+        var label = btn.querySelector('.theme-label');
+        var isDark = theme === 'dark';
+        if (label) label.textContent = isDark ? '浅色' : '深色';
+        btn.setAttribute('aria-label', isDark ? '切换到浅色主题' : '切换到深色主题');
+      }
+      var meta = document.getElementById('theme-color-meta');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#090d16' : '#f4f7fb');
     }
-  }));
-}
-</script>
+
+    function initThemeToggle() {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      });
+    }
+    initThemeToggle();
+
+    /* ========== 资源缺失时的占位层（随主题自动变色） ========== */
+    function phLayer(label, sub) {
+      return '<div class="ph-layer" aria-hidden="true">' +
+        '<svg class="ph-grid" viewBox="0 0 600 340" preserveAspectRatio="none">' +
+        '<g stroke="var(--ph-line)" stroke-width="1">' +
+        '<line x1="0" y1="85" x2="600" y2="85"/><line x1="0" y1="170" x2="600" y2="170"/><line x1="0" y1="255" x2="600" y2="255"/>' +
+        '<line x1="150" y1="0" x2="150" y2="340"/><line x1="300" y1="0" x2="300" y2="340"/><line x1="450" y1="0" x2="450" y2="340"/>' +
+        '</g></svg>' +
+        '<div class="ph-center">' +
+        '<svg class="ph-play" viewBox="0 0 48 48" fill="none">' +
+        '<circle cx="24" cy="24" r="21" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+        '<polygon points="20,16 20,32 33,24" fill="var(--accent)"/></svg>' +
+        '<div class="ph-text">' + label + '</div>' +
+        '<div class="ph-sub">' + sub + '</div>' +
+        '</div></div>';
+    }
+
+    function basename(path) {
+      return path ? path.split('/').pop() : '';
+    }
+
+    /* ========== 站点渲染 ========== */
+    async function initSite() {
+      try {
+        var res = await fetch('lab-data.json');
+        var data = await res.json();
+        renderSite(data);
+      } catch (err) {
+        console.error('加载 lab-data.json 失败，请通过本地 HTTP 服务或 GitHub Pages 访问:', err);
+      }
+    }
+
+    function renderSite(data) {
+      var info = data.labInfo;
+
+      /* 1. 概况 + 顶部背景图 */
+      document.getElementById('nav-short').textContent = info.shortName;
+      document.getElementById('nav-full').textContent = info.fullName;
+      document.getElementById('hero-badge').textContent = info.recruitmentBadge;
+      document.getElementById('hero-tagline').textContent = info.tagline;
+      document.getElementById('hero-affiliation').textContent = info.affiliation;
+      document.getElementById('hero-desc').textContent = info.description;
+      document.getElementById('footer-lab').textContent = info.shortName + ' · ' + info.fullName;
+
+      // 关键一行：把 JSON 里的背景图注入 Hero 的 CSS 变量
+      var hero = document.getElementById('overview');
+      if (info.heroBackgroundImage) {
+        hero.style.setProperty('--hero-image', 'url("' + info.heroBackgroundImage + '")');
+      }
+
+      document.getElementById('hero-stats').innerHTML = info.stats.map(function (s) {
+        return '<div class="stat-item"><div class="stat-val">' + s.value + '</div>' +
+               '<div class="stat-label">' + s.label + '</div></div>';
+      }).join('');
+
+      /* 2. 核心研究方向 */
+      document.getElementById('pillars-container').innerHTML = data.researchPillars.map(function (p) {
+        return '<div class="bento-card pillar-card">' +
+          '<div class="pillar-top"><span class="pillar-code">DIRECTION ' + p.code + '</span>' +
+          '<span class="pillar-en">' + p.titleEn + '</span></div>' +
+          '<h3>' + p.title + '</h3><p>' + p.summary + '</p></div>';
+      }).join('');
+
+      /* 3. 最新研究成果 */
+      var labelMap = { paper: 'PDF 论文', video: '高清视频', code: 'GitHub 代码', project: '项目主页' };
+
+      document.getElementById('works-container').innerHTML = data.featuredWorks.map(function (w, idx) {
+        var linksHtml = Object.keys(w.links || {}).map(function (k) {
+          return '<a href="' + w.links[k] + '" target="_blank" rel="noopener" class="work-link">' + (labelMap[k] || k) + '</a>';
+        }).join('');
+
+        return '<article class="bento-card work-card" data-cat="' + w.category + '">' +
+          '<div class="media-wrapper" onmouseenter="playWorkVideo(' + idx + ')" onmouseleave="pauseWorkVideo(' + idx + ')">' +
+            phLayer('MP4 · 实验演示视频', basename(w.video)) +
+            '<video id="work-vid-' + idx + '" class="work-video" data-src="' + (w.video || '') + '" muted loop playsinline preload="none"></video>' +
+            '<span class="venue-badge">' + w.venue + '</span>' +
+            '<button class="video-ctrl-btn" type="button" onclick="toggleWorkVideo(' + idx + ', this)">▶ 播放演示</button>' +
+          '</div>' +
+          '<div class="work-body">' +
+            '<div class="work-meta"><span class="cat-tag">' + w.categoryLabel + '</span>' +
+            '<span class="authors-text">' + w.authors + '</span></div>' +
+            '<h3 class="work-title">' + w.title + '</h3>' +
+            '<p class="work-summary">' + w.summary + '</p>' +
+            '<div class="work-links">' + linksHtml + '</div>' +
+          '</div></article>';
+      }).join('');
+
+      // 封面图存在时才挂为 poster，避免 404 出现黑块
+      data.featuredWorks.forEach(function (w, idx) {
+        var v = document.getElementById('work-vid-' + idx);
+        if (!v || !w.poster) return;
+        var probe = new Image();
+        probe.onload = function () { v.setAttribute('poster', w.poster); };
+        probe.src = w.poster;
+      });
+
+      var filterBtns = document.querySelectorAll('#work-filters .filter-btn');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var cat = btn.getAttribute('data-cat');
+          document.querySelectorAll('.work-card').forEach(function (card) {
+            card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+          });
+        });
+      });
+
+      /* 4. 实验平台 */
+      document.getElementById('platforms-container').innerHTML = data.platforms.map(function (p) {
+        return '<div class="bento-card platform-card">' +
+          '<div class="platform-media">' + phLayer('实验平台实景图', basename(p.image)) +
+            '<img class="platform-img" src="' + p.image + '" alt="' + p.name + '" loading="lazy" onerror="this.style.display=\'none\'" />' +
+          '</div>' +
+          '<div class="platform-info"><span class="pillar-code">' + p.tag + '</span>' +
+            '<h3>' + p.name + '</h3><div class="platform-specs">' + p.specs + '</div>' +
+            '<p>' + p.description + '</p></div></div>';
+      }).join('');
+
+      /* 5. 新闻 */
+      document.getElementById('news-container').innerHTML = data.news.map(function (n) {
+        return '<div class="news-row"><span class="news-date">' + n.date + '</span>' +
+          '<span class="news-tag">' + n.tag + '</span><span class="news-text">' + n.content + '</span></div>';
+      }).join('');
+
+      /* 6. 成员 */
+      var pi = data.members.pi;
+      document.getElementById('pi-container').innerHTML =
+        '<div class="pi-info"><span class="pillar-code">PRINCIPAL INVESTIGATOR</span>' +
+        '<h3>' + pi.name + '</h3>' +
+        '<div class="pi-role">' + pi.role + ' · ' + pi.affiliation + '</div>' +
+        '<p class="pi-bio">' + pi.bio + '</p>' +
+        '<div class="work-links">' +
+          '<a href="mailto:' + pi.email + '" class="work-link">Email: ' + pi.email + '</a>' +
+          '<a href="' + pi.scholar + '" target="_blank" rel="noopener" class="work-link">Google Scholar</a>' +
+          '<a href="' + pi.github + '" target="_blank" rel="noopener" class="work-link">GitHub</a>' +
+        '</div></div>';
+
+      document.getElementById('team-container').innerHTML = data.members.team.map(function (m) {
+        return '<div class="bento-card member-card"><h4>' + m.name + '</h4>' +
+          '<div class="member-role">' + m.role + '</div>' +
+          '<p class="member-topic">研究方向：' + m.topic + '</p></div>';
+      }).join('');
+    }
+
+    /* ========== 视频控制（懒加载） ========== */
+    function loadVideoSource(v) {
+      if (!v.getAttribute('src') && v.dataset.src) v.setAttribute('src', v.dataset.src);
+    }
+
+    window.playWorkVideo = function (idx) {
+      var v = document.getElementById('work-vid-' + idx);
+      if (!v) return;
+      loadVideoSource(v);
+      v.play().catch(function () {});
+    };
+
+    window.pauseWorkVideo = function (idx) {
+      var v = document.getElementById('work-vid-' + idx);
+      if (v && !v.dataset.pinned) v.pause();
+    };
+
+    window.toggleWorkVideo = function (idx, btn) {
+      var v = document.getElementById('work-vid-' + idx);
+      if (!v) return;
+      loadVideoSource(v);
+      if (v.paused) {
+        v.dataset.pinned = '1';
+        v.play().catch(function () {
+          btn.textContent = '视频待上传';
+        });
+        btn.textContent = '⏸ 暂停演示';
+      } else {
+        delete v.dataset.pinned;
+        v.pause();
+        btn.textContent = '▶ 播放演示';
+      }
+    };
+
+    initSite();
+  </script>
 </body>
 </html>
