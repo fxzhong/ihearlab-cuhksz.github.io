@@ -1,144 +1,153 @@
 {
-  "labInfo": {
-    "shortName": "IMR-LAB",
-    "fullName": "智能微纳与医疗机器人实验室",
-    "englishName": "Intelligent Micro/Nano & Medical Robotics Lab",
-    "affiliation": "香港中文大学（深圳）理工学院 · School of Science and Engineering, CUHK-Shenzhen",
-    "tagline": "面向复杂生物医学环境的智能感知、微纳集群操控与具身灵巧操作",
-    "description": "实验室致力于多模态视觉伺服、磁场驱动微纳机器人集群及医疗具身智能系统的理论与系统研究，探索微创介入诊疗与跨尺度精密操作的前沿边界。",
-    "recruitmentBadge": "2026–2027 招收博士生 / 硕士生 / 博士后 / 研究助理 (RA)",
-    "stats": [
-      { "value": "35+", "label": "顶刊/顶会论文 (T-RO / ICRA / IROS)" },
-      { "value": "6 项", "label": "开源代码与医疗评测基准" },
-      { "value": "4 套", "label": "自研微创手术与电磁操控平台" }
+  "lab": {
+    "shortName": "IMR Lab",
+    "cnName": "微纳与医疗机器人",
+    "affiliation": "CUHK-Shenzhen · School of Science and Engineering",
+    "headline": "在毫米之下，<br>重新定义<em>精度</em>的可能。",
+    "lede": "我们把多模态感知、磁控微纳操控与具身决策压进同一条控制回路，让机器在会呼吸、会变形、会流动的人体组织里，依然看得清、抓得稳。",
+    "heroFigure": "magnetic",
+    "heroCaption": "Fig. 1 — 感知 · 规划 · 执行 闭环架构",
+    "address": "2001 Longxiang Ave, Shenzhen"
+  },
+  "nav": [
+    { "id": "research", "label": "研究方向" },
+    { "id": "works", "label": "最新成果" },
+    { "id": "news", "label": "新闻" },
+    { "id": "people", "label": "成员" },
+    { "id": "platforms", "label": "平台" }
+  ],
+  "stats": [
+    { "value": "35+", "label": "IEEE T-RO / ICRA / IROS 论文" },
+    { "value": "6", "label": "开源代码与评测基准" },
+    { "value": "4", "label": "自研机器人实验平台" },
+    { "value": "12", "label": "在组博士 / 硕士 / 博士后" }
+  ],
+  "research": {
+    "title": "三条主线，一个闭环",
+    "note": "从微米级磁控集群到亚毫米级缝合动作，三个方向共享同一套感知—决策—执行基础设施。",
+    "directions": [
+      {
+        "title": "微创手术机器人与视觉伺服",
+        "desc": "内窥镜动态软组织三维重建、无标记神经形变场跟踪与呼吸运动在线补偿，让机械臂跟随会呼吸的组织。",
+        "tags": ["形变场重建", "共享控制 · 力约束"]
+      },
+      {
+        "title": "微纳机器人集群与磁场操控",
+        "desc": "超声与 X 光引导下的磁性微纳集群形态重构、脉动流场自适应导航与血管内靶向递送。",
+        "tags": ["集群重构", "流体先验 + RL"]
+      },
+      {
+        "title": "医疗具身智能与跨尺度灵巧操作",
+        "desc": "融合高分辨率触觉与双目视觉，以扩散策略与强化学习完成显微缝合、腔内导航的 Sim-to-Real 迁移。",
+        "tags": ["扩散策略", "触视融合 · 安全约束"]
+      }
     ]
   },
-  "researchPillars": [
-    {
-      "id": "surgical",
-      "code": "01",
-      "title": "微创手术机器人与视觉伺服",
-      "titleEn": "Surgical Robotics & Visual Servoing",
-      "summary": "研究内窥镜动态软组织三维重建、无标记神经形变场跟踪与人机协同共享控制，提升复杂生理运动下的手术精度与安全性。"
-    },
-    {
-      "id": "micro",
-      "code": "02",
-      "title": "微纳机器人集群与磁场操控",
-      "titleEn": "Micro/Nano Swarm & Magnetic Actuation",
-      "summary": "探索超声/X光医学成像引导下的磁性微纳集群形态重构、脉动流场自适应控制与血管内靶向药物递送。"
-    },
-    {
-      "id": "embodied",
-      "code": "03",
-      "title": "医疗具身智能与跨尺度灵巧操作",
-      "titleEn": "Medical Embodied AI & Dexterous Manipulation",
-      "summary": "融合高分辨率触觉与双目视觉，基于扩散策略与强化学习实现显微血管缝合、腔内自主导航与 Sim-to-Real 物理迁移。"
-    }
-  ],
-  "featuredWorks": [
-    {
-      "title": "DeformServo: 呼吸运动补偿下的软组织自适应视觉伺服控制",
-      "venue": "IEEE T-RO 2026",
-      "category": "surgical",
-      "categoryLabel": "手术视觉伺服",
-      "authors": "First Author, Second Author, Fangxun Zhong*",
-      "summary": "提出无标记神经隐式形变场在线估计架构，无需额外外部传感器即可补偿高频生理呼吸运动，端到端定位误差降低 64%。",
-      "poster": "assets/images/work_deformservo.jpg",
-      "video": "assets/videos/work_deformservo.mp4",
-      "links": {
-        "paper": "https://arxiv.org/",
-        "video": "assets/videos/work_deformservo.mp4",
-        "code": "https://github.com/",
-        "project": "#"
+  "works": {
+    "eyebrow": "Selected Work · 2025—2026",
+    "categories": [
+      { "id": "surgical", "label": "手术伺服" },
+      { "id": "micro", "label": "微纳集群" },
+      { "id": "embodied", "label": "具身学习" }
+    ],
+    "items": [
+      {
+        "title": "DeformServo：呼吸运动补偿下的软组织自适应视觉伺服",
+        "venue": "IEEE T-RO 2026",
+        "category": "surgical",
+        "categoryLabel": "手术视觉伺服",
+        "authors": "Zhong et al.",
+        "duration": "0:42",
+        "figure": "track",
+        "poster": "assets/img/work_deformservo.jpg",
+        "video": "assets/video/work_deformservo.mp4",
+        "summary": "用无标记隐式形变场在线估计替代外部传感器，把端到端定位误差压到 0.42 mm，较基线降低 64%。",
+        "links": [
+          { "label": "Paper", "url": "https://arxiv.org/" },
+          { "label": "Video", "url": "assets/video/work_deformservo.mp4" },
+          { "label": "Code", "url": "https://github.com/" }
+        ]
+      },
+      {
+        "title": "MagSwarm-RL：脉动流场中磁性集群的分布式强化学习导航",
+        "venue": "ICRA 2026 · Oral",
+        "category": "micro",
+        "categoryLabel": "微纳集群控制",
+        "authors": "Zhong et al.",
+        "duration": "1:05",
+        "figure": "swarm",
+        "poster": "assets/img/work_magswarm.jpg",
+        "video": "assets/video/work_magswarm.mp4",
+        "summary": "把计算流体力学先验写进策略梯度，让微纳集群在三级分岔血管内保持 91% 的合流保持率并抗住脉动冲刷。",
+        "links": [
+          { "label": "Paper", "url": "https://arxiv.org/" },
+          { "label": "Video", "url": "assets/video/work_magswarm.mp4" },
+          { "label": "Dataset", "url": "https://github.com/" }
+        ]
+      },
+      {
+        "title": "MicroDiffuser：触视融合约束下的亚毫米级双臂操作扩散策略",
+        "venue": "RSS 2026",
+        "category": "embodied",
+        "categoryLabel": "具身学习",
+        "authors": "Zhong et al.",
+        "duration": "1:18",
+        "figure": "suture",
+        "poster": "assets/img/work_microdiffuser.jpg",
+        "video": "assets/video/work_microdiffuser.mp4",
+        "summary": "仅用 30 次专家遥操作示范，就在真实双臂台上完成 0.3 mm 血管的自动打结，力超调几乎为零。",
+        "links": [
+          { "label": "Project", "url": "#" },
+          { "label": "Video", "url": "assets/video/work_microdiffuser.mp4" },
+          { "label": "Code", "url": "https://github.com/" }
+        ]
+      },
+      {
+        "title": "EndoGS-SLAM：柔性内窥镜的在线三维高斯溅射重建与导航",
+        "venue": "IROS 2025",
+        "category": "surgical",
+        "categoryLabel": "手术视觉伺服",
+        "authors": "Zhong et al.",
+        "duration": "0:56",
+        "figure": "endoscope",
+        "poster": "assets/img/work_endogs.jpg",
+        "video": "assets/video/work_endogs.mp4",
+        "summary": "在弱纹理、强高光与持续形变的腔道里稳定跑到 45 FPS，为术中增强现实提供毫米级配准。",
+        "links": [
+          { "label": "Paper", "url": "https://arxiv.org/" },
+          { "label": "Video", "url": "assets/video/work_endogs.mp4" },
+          { "label": "Code", "url": "https://github.com/" }
+        ]
       }
-    },
-    {
-      "title": "MagSwarm-RL: 脉动流场中磁性微纳集群的分布式强化学习导航",
-      "venue": "ICRA 2026 (Oral)",
-      "category": "micro",
-      "categoryLabel": "微纳集群控制",
-      "authors": "First Author, Second Author, Fangxun Zhong*",
-      "summary": "结合计算流体力学先验与多智能体策略优化，实现微纳粒子集群在三维多级分岔血管中的高保持率分流、抗冲刷驻留与靶向汇合。",
-      "poster": "assets/images/work_magswarm.jpg",
-      "video": "assets/videos/work_magswarm.mp4",
-      "links": {
-        "paper": "https://arxiv.org/",
-        "video": "assets/videos/work_magswarm.mp4",
-        "code": "https://github.com/"
-      }
-    },
-    {
-      "title": "MicroDiffuser: 触视融合约束下的亚毫米级双臂灵巧操作扩散策略",
-      "venue": "RSS 2026",
-      "category": "embodied",
-      "categoryLabel": "具身学习",
-      "authors": "First Author, Second Author, Fangxun Zhong*",
-      "summary": "仅利用 30 次人类专家遥操作示范数据，习得满足亚毫米级安全力约束的显微血管打结策略，支持真实双臂手术台零样本平滑部署。",
-      "poster": "assets/images/work_microdiffuser.jpg",
-      "video": "assets/videos/work_microdiffuser.mp4",
-      "links": {
-        "paper": "https://arxiv.org/",
-        "project": "#",
-        "code": "https://github.com/"
-      }
-    },
-    {
-      "title": "EndoGS-SLAM: 面向柔性内窥镜的在线三维高斯溅射重建与自主导航",
-      "venue": "IROS 2025",
-      "category": "surgical",
-      "categoryLabel": "手术视觉伺服",
-      "authors": "First Author, Second Author, Fangxun Zhong*",
-      "summary": "克服腔道内弱纹理、高光反射与非刚性形变干扰，实现 45 FPS 实时逼真三维重建与毫米级混合位姿估计。",
-      "poster": "assets/images/work_endogs.jpg",
-      "video": "assets/videos/work_endogs.mp4",
-      "links": {
-        "paper": "https://arxiv.org/",
-        "video": "assets/videos/work_endogs.mp4",
-        "code": "https://github.com/"
-      }
-    }
-  ],
+    ]
+  },
   "platforms": [
-    {
-      "tag": "Platform 01",
-      "name": "八线圈三维正交电磁微纳操控平台",
-      "specs": "工作空间 120×120×120 mm³ | 峰值磁场 65 mT | 梯度 1.2 T/m",
-      "description": "集成双正交高速显微工业相机与高频医学超声探头，支持微米级磁性机器人集群的全闭环实时视觉/超声伺服控制。",
-      "image": "assets/images/platform_magnetic.jpg"
-    },
-    {
-      "tag": "Platform 02",
-      "name": "双臂冗余微创手术机器人与遥操作测试台",
-      "specs": "双 7-DoF 机械臂 | 双目 4K 3D 内窥镜 | 1 kHz ROS 2 实时控制",
-      "description": "配备双主手力反馈控制台、腕部六维力/力矩传感器与连续体柔性手术器械，支持人机共享控制与具身策略评估。",
-      "image": "assets/images/platform_surgical.jpg"
-    }
+    { "tag": "Platform 01", "name": "八线圈三维正交电磁微纳操控平台",
+      "specs": "120×120×120 mm³ | 峰值 65 mT | 梯度 1.2 T/m",
+      "desc": "集成双正交高速显微相机与高频超声探头，支持微米级集群全闭环视觉/超声伺服。",
+      "figure": "platform", "image": "assets/img/platform_magnetic.jpg" }
   ],
   "news": [
-    { "date": "2026.11", "tag": "Paper", "content": "祝贺实验室 2 篇关于软组织视觉伺服与微纳集群导航的论文被 IEEE T-RO 与 ICRA 接收！" },
-    { "date": "2026.09", "tag": "Team", "content": "欢迎 3 位 2026 级博士研究生与 2 位科研助理加入实验室团队！" },
-    { "date": "2026.06", "tag": "OpenSource", "content": "开源发布 EndoGS-Bench 腔内三维重建基准数据集与评测工具链。" },
-    { "date": "2026.03", "tag": "Grant", "content": "实验室获批国家自然科学基金及深圳市重点研发项目资助。" }
+    { "date": "2026-11", "tag": "Paper", "text": "两篇论文分别被 IEEE T-RO 与 ICRA 2026 接收，均为一作学生完成。" },
+    { "date": "2026-09", "tag": "Team", "text": "欢迎 3 位博士生与 2 位科研助理加入，实验室规模达到 12 人。" },
+    { "date": "2026-06", "tag": "Open source", "text": "开源 EndoGS-Bench 基准数据集与评测工具链，已获 600+ stars。" },
+    { "date": "2026-03", "tag": "Grant", "text": "获批国家自然科学基金青年项目与深圳市重点研发计划支持。" }
   ],
-  "members": {
+  "people": {
+    "note": "长期招收对机器人感知、控制与医疗 AI 感兴趣的博士生、硕士生与研究助理。",
     "pi": {
-      "name": "钟仿洵 教授 (Prof. ZHONG Fangxun)",
-      "role": "实验室主任 (Principal Investigator) · 助理教授",
-      "affiliation": "香港中文大学（深圳）理工学院 (SSE)",
-      "bio": "专注于医疗与手术机器人、微纳机器人运动控制、视觉伺服与具身智能系统研究。长期在 IEEE T-RO, IJRR, T-MECH, ICRA, IROS 等机器人与自动化顶刊顶会发表论文。",
-      "email": "fxzhong@cuhk.edu.cn",
-      "scholar": "https://scholar.google.com/",
-      "github": "https://github.com/",
-      "avatar": "assets/images/pi_avatar.jpg"
+      "name": "钟仿洵 · Prof. ZHONG Fangxun",
+      "initials": "ZF",
+      "role": "Principal Investigator · Assistant Professor, SSE",
+      "bio": "研究聚焦医疗与手术机器人、微纳机器人运动控制与视觉伺服系统，成果发表于 IEEE T-RO、IJRR、T-MECH、ICRA、IROS 等期刊与会议。"
     },
-    "team": [
-      { "name": "张同学 (Ph.D. Candidate)", "role": "2024级博士生", "topic": "软组织视觉伺服与神经三维重建" },
-      { "name": "李同学 (Ph.D. Candidate)", "role": "2025级博士生", "topic": "磁性微纳机器人集群流体动力学控制" },
-      { "name": "王同学 (Ph.D. Candidate)", "role": "2026级博士生", "topic": "双臂显微操作扩散策略学习" },
-      { "name": "陈博士 (Postdoc Fellow)", "role": "博士后研究员", "topic": "连续体介入机器人与多模态感知" },
-      { "name": "赵同学 (M.Phil. Student)", "role": "硕士研究生", "topic": "实时内窥镜 SLAM 与增强现实导航" },
-      { "name": "虚位以待 (Open Positions)", "role": "Ph.D. / Postdoc / RA", "topic": "欢迎对机器人、视觉与具身智能感兴趣的同学邮件联系！" }
+    "members": [
+      { "name": "张 · 博士生", "role": "软组织视觉伺服" },
+      { "name": "李 · 博士生", "role": "微纳集群流体控制" },
+      { "name": "王 · 博士生", "role": "双臂显微操作学习" },
+      { "name": "陈 · 博士后", "role": "连续体介入机器人" },
+      { "name": "赵 · 硕士生", "role": "内窥镜 SLAM" },
+      { "name": "虚位以待", "role": "PhD / Postdoc / RA", "open": true }
     ]
   }
 }
