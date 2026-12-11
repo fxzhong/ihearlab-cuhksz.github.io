@@ -1,299 +1,189 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IMR-LAB | 智能微纳与医疗机器人实验室 - CUHK-Shenzhen</title>
+  <title>IMR-Lab | 智能微纳与医疗机器人实验室 — CUHK-Shenzhen</title>
+  <!-- 引入学术衬线体 Newsreader 与工程等宽字体 JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 背景炫酷网格与光晕装饰 -->
-  <div class="bg-grid"></div>
-  <div class="bg-glow"></div>
-
-  <!-- 顶部导航栏 -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <span class="brand-badge" id="nav-short">IMR-LAB</span>
-        <span class="brand-title" id="nav-full">智能微纳与医疗机器人实验室</span>
+  <!-- 顶部期刊铭牌式导航栏 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-identity">
+        <span class="brand-mono" id="nav-short">IMR-LAB // CUHK-SZ</span>
+        <span class="brand-serif" id="nav-full">智能微纳与医疗机器人实验室</span>
       </a>
-      <nav class="nav-links">
-        <a href="#overview">概况</a>
-        <a href="#pillars">研究方向</a>
-        <a href="#works">最新成果</a>
-        <a href="#platforms">实验平台</a>
-        <a href="#news">新闻动态</a>
-        <a href="#team">团队成员</a>
-      </nav>
+
+      <div class="header-right">
+        <nav class="site-nav">
+          <a href="#overview">概况</a>
+          <a href="#pillars">研究方向</a>
+          <a href="#works">代表性工作</a>
+          <a href="#platforms">实验系统</a>
+          <a href="#chronicle">动态与成员</a>
+        </nav>
+
+        <!-- 右上角浅色/深色一键切换按钮 -->
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="切换浅色或深色主题">
+          <span class="theme-dot"></span>
+          <span id="theme-label">浅色纸本 · Light</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- 1. 实验室基本概况 (Hero Section) -->
-    <section id="overview" class="hero-section">
-      <div class="hero-badge" id="hero-badge">Loading...</div>
-      <h1 class="hero-title" id="hero-tagline">智能微纳与医疗机器人实验室</h1>
-      <p class="hero-subtitle" id="hero-affiliation"></p>
-      <p class="hero-desc" id="hero-desc"></p>
-      <div class="stats-grid" id="hero-stats"></div>
+    <!-- 副报头索引条 -->
+    <div class="sub-masthead">
+      <span id="meta-affiliation">SCHOOL OF SCIENCE AND ENGINEERING · CUHK-SHENZHEN</span>
+      <span>MEDICAL ROBOTICS · MAGNETIC MICRO-SWARMS · EMBODIED AI</span>
+      <span>SHENZHEN, CHINA</span>
+    </div>
+
+    <!-- § 01 实验室基本概况与关键指标 -->
+    <section id="overview" class="manifesto-section">
+      <div class="manifesto-grid">
+        <div class="manifesto-main">
+          <div class="sec-index">§ 01 — LABORATORY MANIFESTO</div>
+          <h1 class="manifesto-title" id="hero-tagline">
+            面向复杂生物医学环境的智能感知、微纳集群操控与具身灵巧操作
+          </h1>
+          <p class="manifesto-desc" id="hero-desc"></p>
+          <div class="recruit-banner" id="hero-badge"></div>
+        </div>
+
+        <aside class="manifesto-specs">
+          <div class="specs-header">
+            <span>KEY SPECIFICATIONS</span>
+            <span>UPDATED 2026</span>
+          </div>
+          <div class="specs-list" id="hero-stats"></div>
+        </aside>
+      </div>
     </section>
 
-    <!-- 2. 核心研究方向 (Bento Grid) -->
-    <section id="pillars" class="section-block">
-      <div class="section-header">
+    <!-- § 02 核心研究方向 (瑞士建筑通栏细线网格) -->
+    <section id="pillars" class="ed-section">
+      <div class="sec-head-bar">
         <div>
-          <span class="section-eyebrow">CORE RESEARCH PILLARS</span>
-          <h2 class="section-title">核心研究方向</h2>
+          <span class="sec-index">§ 02 — CORE RESEARCH AXES</span>
+          <h2 class="sec-heading">核心研究方向</h2>
+        </div>
+        <span class="sec-note">点击方向卡片可直接联动筛选下方代表性研究工作</span>
+      </div>
+      <div class="axes-grid" id="pillars-container"></div>
+    </section>
+
+    <!-- § 03 最新研究成果 (画报跨页式：左文右图/视频) -->
+    <section id="works" class="ed-section">
+      <div class="sec-head-bar">
+        <div>
+          <span class="sec-index">§ 03 — SELECTED MONOGRAPHS &amp; DEMONSTRATIONS</span>
+          <h2 class="sec-heading">最新研究成果</h2>
+        </div>
+        <div class="filter-group" id="work-filters">
+          <button class="ed-filter-btn active" data-cat="all">全部工作 (All)</button>
+          <button class="ed-filter-btn" data-cat="surgical">Axis 01 · 手术视觉伺服</button>
+          <button class="ed-filter-btn" data-cat="micro">Axis 02 · 微纳集群控制</button>
+          <button class="ed-filter-btn" data-cat="embodied">Axis 03 · 医疗具身智能</button>
         </div>
       </div>
-      <div class="pillars-grid" id="pillars-container"></div>
+
+      <div class="monographs-list" id="works-container"></div>
     </section>
 
-    <!-- 3. 最新研究成果 (视频+图片+过滤) -->
-    <section id="works" class="section-block">
-      <div class="section-header">
+    <!-- § 04 实验硬件平台与真实系统实例 -->
+    <section id="platforms" class="ed-section">
+      <div class="sec-head-bar">
         <div>
-          <span class="section-eyebrow">FEATURED PUBLICATIONS &amp; VIDEOS</span>
-          <h2 class="section-title">最新研究成果</h2>
+          <span class="sec-index">§ 04 — EXPERIMENTAL INFRASTRUCTURE</span>
+          <h2 class="sec-heading">实验平台与实例系统</h2>
         </div>
-        <div class="filter-bar" id="work-filters">
-          <button class="filter-btn active" data-cat="all">全部工作</button>
-          <button class="filter-btn" data-cat="surgical">手术视觉伺服</button>
-          <button class="filter-btn" data-cat="micro">微纳集群控制</button>
-          <button class="filter-btn" data-cat="embodied">具身学习</button>
-        </div>
-      </div>
-      <p class="section-hint">提示：将鼠标悬停在卡片封面上或点击播放按钮，可直接预览实验视频（支持 MP4 / WebM）。</p>
-      <div class="works-grid" id="works-container"></div>
-    </section>
-
-    <!-- 4. 实验平台与真实实例介绍 -->
-    <section id="platforms" class="section-block">
-      <div class="section-header">
-        <div>
-          <span class="section-eyebrow">HARDWARE &amp; EXPERIMENTAL SETUPS</span>
-          <h2 class="section-title">实验平台与实例系统</h2>
-        </div>
+        <span class="sec-note">自研硬件测试台与临床验证环境</span>
       </div>
       <div class="platforms-grid" id="platforms-container"></div>
     </section>
 
-    <!-- 5. 新闻动态 -->
-    <section id="news" class="section-block">
-      <div class="section-header">
+    <!-- § 05 新闻动态与实验室成员 -->
+    <section id="chronicle" class="ed-section">
+      <div class="dual-bottom-grid">
+        <!-- 左栏：新闻编年史 -->
         <div>
-          <span class="section-eyebrow">LATEST UPDATES</span>
-          <h2 class="section-title">实验室新闻</h2>
+          <div class="sec-head-bar compact">
+            <div>
+              <span class="sec-index">§ 05 — LAB CHRONICLE</span>
+              <h2 class="sec-heading">最新动态</h2>
+            </div>
+          </div>
+          <div class="chronicle-list" id="news-container"></div>
         </div>
-      </div>
-      <div class="news-card" id="news-container"></div>
-    </section>
 
-    <!-- 6. 实验室成员 -->
-    <section id="team" class="section-block">
-      <div class="section-header">
+        <!-- 右栏：PI 与成员名录 -->
         <div>
-          <span class="section-eyebrow">PEOPLE &amp; JOIN US</span>
-          <h2 class="section-title">实验室成员</h2>
+          <div class="sec-head-bar compact">
+            <div>
+              <span class="sec-index">§ 06 — DIRECTORY &amp; PEOPLE</span>
+              <h2 class="sec-heading">实验室成员</h2>
+            </div>
+          </div>
+          <div id="pi-container" class="pi-editorial-box"></div>
+          <div class="directory-grid" id="team-container"></div>
         </div>
       </div>
-      <div id="pi-container" class="pi-card"></div>
-      <div class="team-grid" id="team-container"></div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong id="footer-lab">IMR-LAB · CUHK-Shenzhen</strong>
-        <p class="footer-sub">地址：广东省深圳市龙岗区龙翔大道2001号 香港中文大学（深圳）理工学院</p>
+        <strong class="footer-brand" id="footer-lab">IMR-LAB · 智能微纳与医疗机器人实验室</strong>
+        <p class="footer-addr">地址：广东省深圳市龙岗区龙翔大道 2001 号 香港中文大学（深圳）理工学院 (SSE)</p>
       </div>
-      <div class="footer-right">
-        <span>Powered by GitHub Pages · 数据驱动极简架构</span>
+      <div class="footer-meta">
+        <span>SWISS EDITORIAL GRID EDITION</span>
+        <span>HOSTED ON GITHUB PAGES</span>
       </div>
     </div>
   </footer>
 
   <script>
-    // 生成 SVG 科技感占位图（当本地还未放置真实图片/视频时自动优雅降级）
-    function makePlaceholderSVG(title, tag) {
-      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="100%" height="100%">' +
-        '<rect width="600" height="340" fill="#0f172a"/>' +
-        '<g stroke="#1e293b" stroke-width="1">' +
-        '<line x1="0" y1="85" x2="600" y2="85"/><line x1="0" y1="170" x2="600" y2="170"/><line x1="0" y1="255" x2="600" y2="255"/>' +
-        '<line x1="150" y1="0" x2="150" y2="340"/><line x1="300" y1="0" x2="300" y2="340"/><line x1="450" y1="0" x2="450" y2="340"/>' +
-        '</g>' +
-        '<circle cx="300" cy="155" r="46" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>' +
-        '<polygon points="292,138 292,172 318,155" fill="#38bdf8"/>' +
-        '<text x="300" y="240" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="15">' + tag + ' · 实验视频/图像预览区</text>' +
-        '<text x="300" y="268" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="12">将视频放入 assets/videos/ 即可自动替换</text>' +
-        '</svg>';
-      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-    }
+    // 1. 右上角浅色/深色主题一键切换逻辑（默认浅色 Warm Ivory Paper）
+    const rootHtml = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
 
-    async function initSite() {
-      try {
-        const res = await fetch('lab-data.json');
-        const data = await res.json();
-        renderSite(data);
-      } catch (err) {
-        console.error('加载 lab-data.json 失败，请通过本地 HTTP 服务或 GitHub Pages 访问:', err);
-      }
-    }
+    // 读取本地保存的偏好，若无则默认使用浅色模式 ('light')
+    const savedTheme = localStorage.getItem('imr_lab_theme') || 'light';
+    applyTheme(savedTheme);
 
-    function renderSite(data) {
-      // 1. 渲染概况
-      document.getElementById('nav-short').textContent = data.labInfo.shortName;
-      document.getElementById('nav-full').textContent = data.labInfo.fullName;
-      document.getElementById('hero-badge').textContent = data.labInfo.recruitmentBadge;
-      document.getElementById('hero-tagline').textContent = data.labInfo.tagline;
-      document.getElementById('hero-affiliation').textContent = data.labInfo.affiliation;
-      document.getElementById('hero-desc').textContent = data.labInfo.description;
-      document.getElementById('footer-lab').textContent = data.labInfo.shortName + ' · ' + data.labInfo.fullName;
+    toggleBtn.addEventListener('click', () => {
+      const current = rootHtml.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      localStorage.setItem('imr_lab_theme', next);
+    });
 
-      const statsEl = document.getElementById('hero-stats');
-      statsEl.innerHTML = data.labInfo.stats.map(s => `
-        <div class="stat-item">
-          <div class="stat-val">${s.value}</div>
-          <div class="stat-label">${s.label}</div>
-        </div>
-      `).join('');
-
-      // 2. 渲染核心研究方向
-      const pillarsEl = document.getElementById('pillars-container');
-      pillarsEl.innerHTML = data.researchPillars.map(p => `
-        <div class="bento-card pillar-card">
-          <div class="pillar-top">
-            <span class="pillar-code">DIRECTION ${p.code}</span>
-            <span class="pillar-en">${p.titleEn}</span>
-          </div>
-          <h3>${p.title}</h3>
-          <p>${p.summary}</p>
-        </div>
-      `).join('');
-
-      // 3. 渲染最新研究工作（支持视频 + 图片 + 悬停播放）
-      const worksEl = document.getElementById('works-container');
-      worksEl.innerHTML = data.featuredWorks.map((w, idx) => {
-        const fallbackPoster = makePlaceholderSVG(w.title, w.venue);
-        const linksHtml = Object.entries(w.links || {}).map(([k, url]) => {
-          const labelMap = { paper: 'PDF 论文', video: '高清视频', code: 'GitHub 代码', project: '项目主页' };
-          return `<a href="${url}" target="_blank" rel="noopener" class="work-link">${labelMap[k] || k}</a>`;
-        }).join('');
-
-        return `
-          <article class="bento-card work-card" data-cat="${w.category}">
-            <div class="media-wrapper" onmouseenter="playWorkVideo(${idx})" onmouseleave="pauseWorkVideo(${idx})">
-              <video id="work-vid-${idx}" class="work-video" src="${w.video}" poster="${w.poster}" muted loop playsinline preload="metadata" onerror="this.poster='${fallbackPoster}'"></video>
-              <img class="work-fallback-img" src="${w.poster}" alt="${w.title}" onerror="this.src='${fallbackPoster}'" />
-              <span class="venue-badge">${w.venue}</span>
-              <button class="video-ctrl-btn" onclick="toggleWorkVideo(${idx}, this)">▶ 播放演示</button>
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="cat-tag">${w.categoryLabel}</span>
-                <span class="authors-text">${w.authors}</span>
-              </div>
-              <h3 class="work-title">${w.title}</h3>
-              <p class="work-summary">${w.summary}</p>
-              <div class="work-links">${linksHtml}</div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      // 绑定研究工作过滤按钮
-      const filterBtns = document.querySelectorAll('#work-filters .filter-btn');
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const cat = btn.getAttribute('data-cat');
-          document.querySelectorAll('.work-card').forEach(card => {
-            card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'flex' : 'none';
-          });
-        });
-      });
-
-      // 4. 渲染实验平台与实例
-      const platformsEl = document.getElementById('platforms-container');
-      platformsEl.innerHTML = data.platforms.map(p => {
-        const fallbackImg = makePlaceholderSVG(p.name, p.tag);
-        return `
-          <div class="bento-card platform-card">
-            <img class="platform-img" src="${p.image}" alt="${p.name}" onerror="this.src='${fallbackImg}'" />
-            <div class="platform-info">
-              <span class="pillar-code">${p.tag}</span>
-              <h3>${p.name}</h3>
-              <div class="platform-specs">${p.specs}</div>
-              <p>${p.description}</p>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      // 5. 渲染新闻动态
-      const newsEl = document.getElementById('news-container');
-      newsEl.innerHTML = data.news.map(n => `
-        <div class="news-row">
-          <span class="news-date">${n.date}</span>
-          <span class="news-tag">${n.tag}</span>
-          <span class="news-text">${n.content}</span>
-        </div>
-      `).join('');
-
-      // 6. 渲染 PI 与团队成员
-      const pi = data.members.pi;
-      document.getElementById('pi-container').innerHTML = `
-        <div class="pi-info">
-          <span class="pillar-code">PRINCIPAL INVESTIGATOR</span>
-          <h3>${pi.name}</h3>
-          <div class="pi-role">${pi.role} · ${pi.affiliation}</div>
-          <p class="pi-bio">${pi.bio}</p>
-          <div class="work-links">
-            <a href="mailto:${pi.email}" class="work-link">Email: ${pi.email}</a>
-            <a href="${pi.scholar}" target="_blank" rel="noopener" class="work-link">Google Scholar</a>
-            <a href="${pi.github}" target="_blank" rel="noopener" class="work-link">GitHub</a>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('team-container').innerHTML = data.members.team.map(m => `
-        <div class="bento-card member-card">
-          <h4>${m.name}</h4>
-          <div class="member-role">${m.role}</div>
-          <p class="member-topic">研究方向：${m.topic}</p>
-        </div>
-      `).join('');
-    }
-
-    // 视频控制函数
-    window.playWorkVideo = function(idx) {
-      const v = document.getElementById('work-vid-' + idx);
-      if (v) v.play().catch(() => {});
-    };
-    window.pauseWorkVideo = function(idx) {
-      const v = document.getElementById('work-vid-' + idx);
-      if (v && !v.dataset.pinned) v.pause();
-    };
-    window.toggleWorkVideo = function(idx, btn) {
-      const v = document.getElementById('work-vid-' + idx);
-      if (!v) return;
-      if (v.paused) {
-        v.dataset.pinned = '1';
-        v.play().catch(() => {
-          alert('提示：请将实验视频文件放入 ' + v.getAttribute('src') + ' 后即可播放真实视频。');
-        });
-        btn.textContent = '⏸ 暂停演示';
+    function applyTheme(theme) {
+      rootHtml.setAttribute('data-theme', theme);
+      if (theme === 'light') {
+        themeLabel.textContent = '切换深色 · Dark Mode';
       } else {
-        delete v.dataset.pinned;
-        v.pause();
-        btn.textContent = '▶ 播放演示';
+        themeLabel.textContent = '切换浅色 · Light Paper';
       }
-    };
+    }
 
-    initSite();
-  </script>
-</body>
-</html>
+    // 2. 精密工程制图风格 SVG 占位器（当本地尚未放真实图片/视频时自动展示，无裂图）
+    function makeBlueprintPlaceholder(title, code, isFigure) {
+      const label = isFigure ? 'SYSTEM ARCHITECTURE SCHEMATIC' : '60FPS EXPERIMENTAL VIDEO STREAM';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="100%" height="100%">
+        <rect width="640" height="360" fill="#ECE9E2"/>
+        <g stroke="#D5D0C5" stroke-width="1">
+          <line x1="0" y1="60" x2="640" y2="60"/><line x1="0" y1="120" x2="640" y2="120"/>
+          <line x1="0" y1="180" x2="640" y2="180"/><line x1="0" y1="240" x2="640" y2="240"/><line x1="0" y1="300" x2="640" y2="300"/>
+          <line x1="128" y1="0" x2="128" y2="360"/><line x1="256" y1="0" x2="256" y2="360"/>
+          <line x1="384" y1="0"
