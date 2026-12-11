@@ -12,6 +12,63 @@
   --radius: 12px;
   --max-w: 1140px;
 }
+/* 浅色主题：只覆盖颜色变量，布局和其余样式完全复用 */
+[data-theme="light"] {
+  --bg-main: #f6f8fb;
+  --bg-card: rgba(255, 255, 255, 0.86);
+  --bg-card-hover: rgba(255, 255, 255, 0.98);
+  --text-main: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #7c8899;
+  --accent: #0284c7;
+  --accent-purple: #7c3aed;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(2, 132, 199, 0.45);
+}
+
+/* 以下几条是“硬编码了颜色、不读变量”的地方，浅色下要单独改一下 */
+[data-theme="light"] .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+}
+[data-theme="light"] .bg-glow {
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.12) 0%, rgba(124, 58, 237, 0.06) 45%, transparent 70%);
+}
+[data-theme="light"] .navbar { background: rgba(246, 248, 251, 0.85); }
+[data-theme="light"] .hero-badge {
+  background: rgba(124, 58, 237, 0.1);
+  color: #6d28d9;
+  border-color: rgba(124, 58, 237, 0.28);
+}
+[data-theme="light"] .platform-specs { color: #7c3aed; }
+[data-theme="light"] .venue-badge,
+[data-theme="light"] .video-ctrl-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+[data-theme="light"] .work-link:hover { color: #ffffff; }
+
+/* 右上角切换按钮的样式 */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--border-strong);
+}
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
