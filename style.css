@@ -55,6 +55,7 @@
   height: 36px;
   flex-shrink: 0;
   display: inline-flex;
+  align-self: center;
   align-items: center;
   justify-content: center;
   background: var(--bg-card);
@@ -151,11 +152,19 @@ body {
 
 .brand-title { font-weight: 600; font-size: 16px; }
 
-.nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
 .nav-links a {
   color: var(--text-secondary);
   text-decoration: none;
   font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
   transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--accent); }
