@@ -48,19 +48,16 @@
   ],
   "featuredWorks": [
     {
-      "title": "DeformServo: 呼吸运动补偿下的软组织自适应视觉伺服控制",
-      "venue": "IEEE T-RO 2026",
+      "title": "Real-time analysis of limb rehabilitation motion and effectiveness without skeleton pre-calibration",
+      "venue": "Undergoing",
       "category": "surgical",
-      "categoryLabel": "手术视觉伺服",
-      "authors": "First Author, Second Author, Fangxun Zhong*",
-      "summary": "提出无标记神经隐式形变场在线估计架构，无需额外外部传感器即可补偿高频生理呼吸运动，端到端定位误差降低 64%。",
+      "categoryLabel": "自主运动康复",
+      "authors": "",
+      "summary": "Test description",
       "poster": "assets/images/work_deformservo.jpg",
-      "video": "assets/videos/work_deformservo.mp4",
+      "video": "assets/videos/MuscleRehab.mp4",
       "links": {
-        "paper": "https://arxiv.org/",
-        "video": "assets/videos/work_deformservo.mp4",
-        "code": "https://github.com/",
-        "project": "#"
+        "video": "assets/videos/MuscleRehab.mp4"
       }
     },
     {
