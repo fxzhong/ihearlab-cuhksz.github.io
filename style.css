@@ -150,7 +150,6 @@ body {
   line-height: 1;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--accent); }
