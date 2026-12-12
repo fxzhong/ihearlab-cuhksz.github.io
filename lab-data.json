@@ -4,35 +4,35 @@
     "fullName": "智能医疗与自主机器人实验室",
     "englishName": "Intelligent Micro/Nano & Medical Robotics Lab",
     "affiliation": "School of Science and Engineering, CUHK (Shenzhen)",
-    "tagline": "Next-Gen Robotic Sugery Autonomy with Conitive and Physical Intelligence",
-    "description": "We are breaking the edge of medical surgeries and rehabilitation with embodied AI.",
-    "recruitmentBadge": "2026–2027 招收博士生 / 硕士生 / 博士后 / 研究助理 (RA)",
+    "tagline": "Next-Gen Robotic Sugery Autonomy with Conitive and Neural Intelligence",
+    "description": "We are breaking the edge of autonomous robotic medical surgeries and rehabilitation with embodied AI.",
+    "recruitmentBadge": "2026–2027 prospective PhDs / MPhils / PostDocs / RAs",
     "stats": [
-      { "value": "35+", "label": "顶刊/顶会论文 (T-RO / ICRA / IROS)" },
-      { "value": "6 项", "label": "开源代码与医疗评测基准" },
-      { "value": "4 套", "label": "自研微创手术与电磁操控平台" }
+      { "value": "35+", "label": "Top journals/conferences (T-RO / ICRA / IROS)" },
+      { "value": "6", "label": "Open-source reseach frameworks in AI/Robotics" },
+      { "value": "4", "label": "Self-developed multi-arm medical robotics research platforms" }
     ]
   },
   "researchPillars": [
     {
       "id": "surgical",
       "code": "01",
-      "title": "微创手术机器人与视觉伺服",
-      "titleEn": "Surgical Robotics & Visual Servoing",
+      "title": "Vision-Guided Surgical Robot Autonomy",
+      "titleEn": "",
       "summary": "研究内窥镜动态软组织三维重建、无标记神经形变场跟踪与人机协同共享控制，提升复杂生理运动下的手术精度与安全性。"
     },
     {
       "id": "micro",
       "code": "02",
-      "title": "微纳机器人集群与磁场操控",
-      "titleEn": "Micro/Nano Swarm & Magnetic Actuation",
+      "title": "Multi-Arm Robot Synergy In Complex Medical Environment",
+      "titleEn": "",
       "summary": "探索超声/X光医学成像引导下的磁性微纳集群形态重构、脉动流场自适应控制与血管内靶向药物递送。"
     },
     {
       "id": "embodied",
       "code": "03",
-      "title": "医疗具身智能与跨尺度灵巧操作",
-      "titleEn": "Medical Embodied AI & Dexterous Manipulation",
+      "title": "Neural Understanding of Real-Time 3D Perception",
+      "titleEn": "",
       "summary": "融合高分辨率触觉与双目视觉，基于扩散策略与强化学习实现显微血管缝合、腔内自主导航与 Sim-to-Real 物理迁移。"
     }
   ],
