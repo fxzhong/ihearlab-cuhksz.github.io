@@ -57,7 +57,6 @@
       "poster": "assets/images/work_deformservo.jpg",
       "video": "assets/videos/MuscleRehab.mp4",
       "links": {
-        "video": "assets/videos/MuscleRehab.mp4"
       }
     },
     {
@@ -71,7 +70,6 @@
       "video": "assets/videos/work_magswarm.mp4",
       "links": {
         "paper": "https://arxiv.org/",
-        "video": "assets/videos/work_magswarm.mp4",
         "code": "https://github.com/"
       }
     },
