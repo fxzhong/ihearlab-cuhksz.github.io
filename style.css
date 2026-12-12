@@ -149,7 +149,7 @@ body {
   font-size: 15px;
   line-height: 1;
   display: inline-flex;
-  gap: 10px;
+  margin: 0 14px; /* 新增这一行：调大 14px 即可增大按钮间距 */
   align-items: center;
   transition: color 0.2s;
 }
