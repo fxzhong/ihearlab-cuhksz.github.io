@@ -132,6 +132,10 @@ body {
   text-decoration: none;
   color: var(--text-main);
 }
+.brand-badge,
+.brand-title {
+  display: none;
+}
 .brand-logo {
   height: 40px;
   width: auto;
