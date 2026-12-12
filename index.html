@@ -191,7 +191,6 @@
               <video id="work-vid-${idx}" class="work-video" src="${w.video}" poster="${w.poster}"autoplay muted loop playsinline preload="metadata" onerror="this.poster='${fallbackPoster}'"></video>
               <img class="work-fallback-img" src="${w.poster}" alt="${w.title}" onerror="this.src='${fallbackPoster}'" />
               <span class="venue-badge">${w.venue}</span>
-              <button class="video-ctrl-btn" onclick="toggleWorkVideo(${idx}, this)">▶ Play</button>
             </div>
             <div class="work-body">
               <div class="work-meta">
