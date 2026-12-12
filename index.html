@@ -181,17 +181,17 @@
       worksEl.innerHTML = data.featuredWorks.map((w, idx) => {
         const fallbackPoster = makePlaceholderSVG(w.title, w.venue);
         const linksHtml = Object.entries(w.links || {}).map(([k, url]) => {
-          const labelMap = { paper: 'PDF 论文', video: '高清视频', code: 'GitHub 代码', project: '项目主页' };
+          const labelMap = { paper: 'PDF', video: 'Open', code: 'GitHub 代码', project: '项目主页' };
           return `<a href="${url}" target="_blank" rel="noopener" class="work-link">${labelMap[k] || k}</a>`;
         }).join('');
 
         return `
           <article class="bento-card work-card" data-cat="${w.category}">
             <div class="media-wrapper" onmouseenter="playWorkVideo(${idx})" onmouseleave="pauseWorkVideo(${idx})">
-              <video id="work-vid-${idx}" class="work-video" src="${w.video}" poster="${w.poster}" muted loop playsinline preload="metadata" onerror="this.poster='${fallbackPoster}'"></video>
+              <video id="work-vid-${idx}" class="work-video" src="${w.video}" poster="${w.poster}"autoplay muted loop playsinline preload="metadata" onerror="this.poster='${fallbackPoster}'"></video>
               <img class="work-fallback-img" src="${w.poster}" alt="${w.title}" onerror="this.src='${fallbackPoster}'" />
               <span class="venue-badge">${w.venue}</span>
-              <button class="video-ctrl-btn" onclick="toggleWorkVideo(${idx}, this)">▶ 播放演示</button>
+              <button class="video-ctrl-btn" onclick="toggleWorkVideo(${idx}, this)">▶ Play</button>
             </div>
             <div class="work-body">
               <div class="work-meta">
@@ -274,7 +274,7 @@
     // 视频控制函数
     window.playWorkVideo = function(idx) {
       const v = document.getElementById('work-vid-' + idx);
-      v.play().catch(() => {});
+      if (v) v.play().catch(() => {});
     };
     window.pauseWorkVideo = function(idx) {
       const v = document.getElementById('work-vid-' + idx);
