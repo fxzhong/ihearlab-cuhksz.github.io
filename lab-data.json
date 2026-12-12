@@ -36,6 +36,12 @@
       "summary": "融合高分辨率触觉与双目视觉，基于扩散策略与强化学习实现显微血管缝合、腔内自主导航与 Sim-to-Real 物理迁移。"
     }
   ],
+  "news": [
+    { "date": "2026.11", "tag": "Paper", "content": "祝贺实验室 2 篇关于软组织视觉伺服与微纳集群导航的论文被 IEEE T-RO 与 ICRA 接收！" },
+    { "date": "2026.09", "tag": "Team", "content": "欢迎 3 位 2026 级博士研究生与 2 位科研助理加入实验室团队！" },
+    { "date": "2026.06", "tag": "OpenSource", "content": "开源发布 EndoGS-Bench 腔内三维重建基准数据集与评测工具链。" },
+    { "date": "2026.03", "tag": "Grant", "content": "实验室获批国家自然科学基金及深圳市重点研发项目资助。" }
+  ],
   "featuredWorks": [
     {
       "title": "DeformServo: 呼吸运动补偿下的软组织自适应视觉伺服控制",
@@ -114,12 +120,6 @@
       "description": "配备双主手力反馈控制台、腕部六维力/力矩传感器与连续体柔性手术器械，支持人机共享控制与具身策略评估。",
       "image": "assets/images/platform_surgical.jpg"
     }
-  ],
-  "news": [
-    { "date": "2026.11", "tag": "Paper", "content": "祝贺实验室 2 篇关于软组织视觉伺服与微纳集群导航的论文被 IEEE T-RO 与 ICRA 接收！" },
-    { "date": "2026.09", "tag": "Team", "content": "欢迎 3 位 2026 级博士研究生与 2 位科研助理加入实验室团队！" },
-    { "date": "2026.06", "tag": "OpenSource", "content": "开源发布 EndoGS-Bench 腔内三维重建基准数据集与评测工具链。" },
-    { "date": "2026.03", "tag": "Grant", "content": "实验室获批国家自然科学基金及深圳市重点研发项目资助。" }
   ],
   "members": {
     "pi": {
