@@ -148,7 +148,8 @@ body {
   text-decoration: none;
   font-size: 16px;
   line-height: 1;
-  display: inline-flex;
+  display: flex;
+  gap: 10px;
   align-items: center;
   transition: color 0.2s;
 }
