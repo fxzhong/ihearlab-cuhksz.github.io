@@ -50,8 +50,8 @@
     {
       "title": "Autonomous robot-induced passive limb rehabilitation with adaptive prediction of virtual muscule model",
       "venue": "Undergoing",
-      "category": "surgical",
-      "categoryLabel": "自主运动康复",
+      "category": "Autonomy",
+      "categoryLabel": "IRR",
       "authors": "",
       "summary": "Test description",
       "poster": "assets/images/work_deformservo.jpg",
@@ -60,7 +60,7 @@
       }
     },
     {
-      "title": "MagSwarm-RL: 脉动流场中磁性微纳集群的分布式强化学习导航",
+      "title": "3D tissue reconstruction",
       "venue": "ICRA 2026 (Oral)",
       "category": "micro",
       "categoryLabel": "微纳集群控制",
@@ -74,7 +74,7 @@
       }
     },
     {
-      "title": "MicroDiffuser: 触视融合约束下的亚毫米级双臂灵巧操作扩散策略",
+      "title": "3D instrument Real2Sim",
       "venue": "RSS 2026",
       "category": "embodied",
       "categoryLabel": "具身学习",
@@ -89,7 +89,22 @@
       }
     },
     {
-      "title": "EndoGS-SLAM: 面向柔性内窥镜的在线三维高斯溅射重建与自主导航",
+      "title": "Instrument-Tissue Safety Awareness",
+      "venue": "IROS 2025",
+      "category": "surgical",
+      "categoryLabel": "手术视觉伺服",
+      "authors": "First Author, Second Author, Fangxun Zhong*",
+      "summary": "克服腔道内弱纹理、高光反射与非刚性形变干扰，实现 45 FPS 实时逼真三维重建与毫米级混合位姿估计。",
+      "poster": "assets/images/work_endogs.jpg",
+      "video": "assets/videos/work_endogs.mp4",
+      "links": {
+        "paper": "https://arxiv.org/",
+        "video": "assets/videos/work_endogs.mp4",
+        "code": "https://github.com/"
+      }
+    },
+    {
+      "title": "Instrument-Tissue Safety Awareness",
       "venue": "IROS 2025",
       "category": "surgical",
       "categoryLabel": "手术视觉伺服",
