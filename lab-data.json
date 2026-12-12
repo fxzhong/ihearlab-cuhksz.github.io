@@ -5,10 +5,10 @@
     "englishName": "Intelligent Micro/Nano & Medical Robotics Lab",
     "affiliation": "School of Science and Engineering, CUHK (Shenzhen)",
     "tagline": "Next-Gen Robotic Sugery Autonomy with Conitive and Neural Intelligence",
-    "description": "We are breaking the edge of autonomous robotic medical surgeries and rehabilitation with embodied AI.",
+    "description": "Located in the CUHK(SZ) main campus, the iHEAR Lab is dedicated to pioneering breaking the edge of research intersecting robotics, artificial intelligence and next-generation healthcare technology, targeting smart robotic surgeries, intelligent human-robot & robot-environment interaction, and advanced assistive devices & AI in medicine.",
     "recruitmentBadge": "2026–2027 prospective PhDs / MPhils / PostDocs / RAs",
     "stats": [
-      { "value": "35+", "label": "Top journals/conferences (T-RO / ICRA / IROS)" },
+      { "value": "15+", "label": "Top journals/conferences (T-RO / ICRA / IROS)" },
       { "value": "6", "label": "Open-source reseach frameworks in AI/Robotics" },
       { "value": "4", "label": "Self-developed multi-arm medical robotics research platforms" }
     ]
@@ -37,10 +37,14 @@
     }
   ],
   "news": [
-    { "date": "2026.11", "tag": "Paper", "content": "祝贺实验室 2 篇关于软组织视觉伺服与微纳集群导航的论文被 IEEE T-RO 与 ICRA 接收！" },
-    { "date": "2026.09", "tag": "Team", "content": "欢迎 3 位 2026 级博士研究生与 2 位科研助理加入实验室团队！" },
-    { "date": "2026.06", "tag": "OpenSource", "content": "开源发布 EndoGS-Bench 腔内三维重建基准数据集与评测工具链。" },
-    { "date": "2026.03", "tag": "Grant", "content": "实验室获批国家自然科学基金及深圳市重点研发项目资助。" }
+    { "date": "2026.12", "tag": "Paper", "content": "Our paper ``From Scores to Alarms: PACE-Eval for Budgeted Procedural Anticipation'' has been accepted by AAAI 2027." }
+    { "date": "2026.11", "tag": "Paper", "content": "Our paper ``Interaction-Reactive Compliant Manipulation Control of Soft Objects with Unknown Heterogeneous Deformation'' has been accepted by IEEE Robotics and Autonomation Letters." }
+    { "date": "2026.11", "tag": "Paper", "content": "Our review paper ``The Crossroads of Vision-Guided Autonomy in Endoscopic Surgical Robotics: A Review of Achievements, Clinical Gaps, and Embodied Intelligence'' has been accepted by Robot Learning" },
+    { "date": "2026.09", "tag": "Competition", "content": "Our lab team has won the 2nd National Price in ``十一届“创客中国” 智能仿生机器人大赛'' for the development of a dual-arm autonomous robotic suturing system." }
+    { "date": "2026.09", "tag": "Paper", "content": "Our paper (corresponding authorship) ``A Hybrid RCM-Based Robotic System for Ultrasound-Guided Transperineal Prostate Biopsy: Design, Control, and Evaluation'' has been accepted by IEEE Transactions on Medical Robotics and Bionics." },
+    { "date": "2026.05", "tag": "Paper", "content": "Our paper ``Structured-Light-Based Robotic System with Pre-Fixation for Automated Intravitreal Injection'' has been accepted by IEEE Transactions on Biomedical Engineering." },
+    { "date": "2025.12", "tag": "Paper", "content": "Our review paper ``Autonomous robotic surgery: research status and future prospect'' has been accepted by Journal of Clinical Urology." },
+    { "date": "2015.05", "tag": "Paper", "content": "Our co-authored paper ``Smooth Surface-to-Surface Contact Control for Rope-Base Soft-tip Manipulator'' has been accepted by IEEE Transactions on Automation Science Engineering." }
   ],
   "featuredWorks": [
     {
