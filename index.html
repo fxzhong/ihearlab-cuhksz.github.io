@@ -187,7 +187,7 @@
 
         return `
           <article class="bento-card work-card" data-cat="${w.category}">
-            <div class="media-wrapper" onmouseenter="playWorkVideo(${idx})" onmouseleave="pauseWorkVideo(${idx})">
+            <div class="media-wrapper">
               <video id="work-vid-${idx}" class="work-video" src="${w.video}" poster="${w.poster}"autoplay muted loop playsinline preload="metadata" onerror="this.poster='${fallbackPoster}'"></video>
               <img class="work-fallback-img" src="${w.poster}" alt="${w.title}" onerror="this.src='${fallbackPoster}'" />
               <span class="venue-badge">${w.venue}</span>
