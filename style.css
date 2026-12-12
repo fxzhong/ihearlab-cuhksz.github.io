@@ -132,22 +132,12 @@ body {
   text-decoration: none;
   color: var(--text-main);
 }
-.brand-badge {
-  background: rgba(56, 189, 248, 0.15);
-  color: var(--accent);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 6px;
-}
-.brand-title { font-weight: 600; font-size: 16px; }
-.nav-links {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  align-items: center;
+.brand-logo {
+  height: 40px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+  display: block;
 }
 .nav-links a {
   color: var(--text-secondary);
