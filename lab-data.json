@@ -3,9 +3,9 @@
     "shortName": "iHEAR-LAB",
     "fullName": "智能医疗与自主机器人实验室",
     "englishName": "Intelligent Micro/Nano & Medical Robotics Lab",
-    "affiliation": "香港中文大学（深圳）理工学院 · School of Science and Engineering, CUHK-Shenzhen",
-    "tagline": "面向复杂生物医学环境的智能感知、微纳集群操控与具身灵巧操作",
-    "description": "实验室致力于多模态视觉伺服、磁场驱动微纳机器人集群及医疗具身智能系统的理论与系统研究，探索微创介入诊疗与跨尺度精密操作的前沿边界。",
+    "affiliation": "School of Science and Engineering, CUHK (Shenzhen)",
+    "tagline": "Next-Gen Robotic Sugery Autonomy with Conitive and Physical Intelligence",
+    "description": "We are breaking the edge of medical surgeries and rehabilitation with embodied AI.",
     "recruitmentBadge": "2026–2027 招收博士生 / 硕士生 / 博士后 / 研究助理 (RA)",
     "stats": [
       { "value": "35+", "label": "顶刊/顶会论文 (T-RO / ICRA / IROS)" },
