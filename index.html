@@ -274,7 +274,7 @@
     // 视频控制函数
     window.playWorkVideo = function(idx) {
       const v = document.getElementById('work-vid-' + idx);
-      if (v) v.play().catch(() => {});
+      v.play().catch(() => {});
     };
     window.pauseWorkVideo = function(idx) {
       const v = document.getElementById('work-vid-' + idx);
@@ -288,11 +288,11 @@
         v.play().catch(() => {
           alert('提示：请将实验视频文件放入 ' + v.getAttribute('src') + ' 后即可播放真实视频。');
         });
-        btn.textContent = '⏸ 暂停演示';
+        btn.textContent = '⏸ Pause';
       } else {
         delete v.dataset.pinned;
         v.pause();
-        btn.textContent = '▶ 播放演示';
+        btn.textContent = '▶ Play';
       }
     };
 
