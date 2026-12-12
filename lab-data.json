@@ -4,7 +4,7 @@
     "fullName": "智能医疗与自主机器人实验室",
     "englishName": "Intelligent Micro/Nano & Medical Robotics Lab",
     "affiliation": "School of Science and Engineering, CUHK (Shenzhen)",
-    "tagline": "Next-Gen Robotic Sugery Autonomy with Conitive and Neural Intelligence",
+    "tagline": "Intelligent Healthcare and Autonomous Robotics Laboratory",
     "description": "Located in the CUHK(SZ) main campus, the iHEAR Lab is dedicated to pioneering breaking the edge of research intersecting robotics, artificial intelligence and next-generation healthcare technology, targeting smart robotic surgeries, intelligent human-robot & robot-environment interaction, and advanced assistive devices & AI in medicine.",
     "recruitmentBadge": "2026–2027 prospective PhDs / MPhils / PostDocs / RAs",
     "stats": [
@@ -19,21 +19,21 @@
       "code": "01",
       "title": "Vision-Guided Surgical Robot Autonomy",
       "titleEn": "",
-      "summary": "研究内窥镜动态软组织三维重建、无标记神经形变场跟踪与人机协同共享控制，提升复杂生理运动下的手术精度与安全性。"
+      "summary": "To investigate safe, reliable and versatile surgical tasks autonomy models under complex physiological situations in minimally invasive surgeries."
     },
     {
       "id": "micro",
       "code": "02",
       "title": "Multi-Arm Robot Synergy In Complex Medical Environment",
       "titleEn": "",
-      "summary": "探索超声/X光医学成像引导下的磁性微纳集群形态重构、脉动流场自适应控制与血管内靶向药物递送。"
+      "summary": "To study dual-arm robot coordination and synergy in long-term dexterous tasks with cognitive intelligence and world prediction."
     },
     {
       "id": "embodied",
       "code": "03",
       "title": "Neural Understanding of Real-Time 3D Perception",
       "titleEn": "",
-      "summary": "融合高分辨率触觉与双目视觉，基于扩散策略与强化学习实现显微血管缝合、腔内自主导航与 Sim-to-Real 物理迁移。"
+      "summary": "To explore high-quality perception and understanding of 3D deformable and dynamic environment for in-vivo nagivation and/or sim-to-real surgery training."
     }
   ],
   "news": [
