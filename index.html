@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IMR-LAB | 智能微纳与医疗机器人实验室 - CUHK-Shenzhen</title>
+  <title>iHEAR LAB | CUHK(Shenzhen)</title>
   <link rel="stylesheet" href="style.css" />
   <script>
     (function () {
@@ -74,10 +74,11 @@
           <h2 class="section-title">LATEST RESULTS</h2>
         </div>
         <div class="filter-bar" id="work-filters">
-          <button class="filter-btn active" data-cat="all">全部工作</button>
-          <button class="filter-btn" data-cat="surgical">手术视觉伺服</button>
-          <button class="filter-btn" data-cat="micro">微纳集群控制</button>
-          <button class="filter-btn" data-cat="embodied">具身学习</button>
+          <button class="filter-btn active" data-cat="all">All Topics</button>
+          <button class="filter-btn" data-cat="surgical">Surgery Autonomy</button>
+          <button class="filter-btn" data-cat="micro">Robot Control & Planning</button>
+          <button class="filter-btn" data-cat="embodied">Learning-Driven 3D Understanding</button>
+          <button class="filter-btn" data-cat="embodied">Intelligent Rehabilitation Robot</button>
         </div>
       </div>
       <p class="section-hint">Hint：Put the mouse on top of the card or click the play button could preview the video (support MP4 / WebM).</p>
@@ -109,8 +110,8 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div>
-        <strong id="footer-lab">IMR-LAB · CUHK-Shenzhen</strong>
-        <p class="footer-sub">地址：广东省深圳市龙岗区龙翔大道2001号 香港中文大学（深圳）理工学院</p>
+        <strong id="footer-lab">Intelligent Healthcare and Autonomous Robotics (iHEAR) Lab</strong>
+        <p class="footer-sub">The Chinese University of Hong Kong (Shenzhen)</p>
       </div>
       <div class="footer-right">
         <span>Powered by GitHub Pages</span>
@@ -141,7 +142,7 @@
         const data = await res.json();
         renderSite(data);
       } catch (err) {
-        console.error('加载 lab-data.json 失败，请通过本地 HTTP 服务或 GitHub Pages 访问:', err);
+        console.error('Loading lab-data.json failed:', err);
       }
     }
 
@@ -181,7 +182,7 @@
       worksEl.innerHTML = data.featuredWorks.map((w, idx) => {
         const fallbackPoster = makePlaceholderSVG(w.title, w.venue);
         const linksHtml = Object.entries(w.links || {}).map(([k, url]) => {
-          const labelMap = { paper: 'PDF', video: 'Open', code: 'GitHub 代码', project: '项目主页' };
+          const labelMap = { paper: 'PDF', video: 'Open', code: 'GitHub', project: 'Read More' };
           return `<a href="${url}" target="_blank" rel="noopener" class="work-link">${labelMap[k] || k}</a>`;
         }).join('');
 
@@ -285,7 +286,7 @@
       if (v.paused) {
         v.dataset.pinned = '1';
         v.play().catch(() => {
-          alert('提示：请将实验视频文件放入 ' + v.getAttribute('src') + ' 后即可播放真实视频。');
+          alert('Hint：Please load the video to ' + v.getAttribute('src') + ' for playing');
         });
         btn.textContent = '⏸ Pause';
       } else {
